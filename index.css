@@ -1,0 +1,91 @@
+import { motion } from 'motion/react';
+import { Star, Quote } from 'lucide-react';
+
+const reviews = [
+  {
+    name: "Ana Paula",
+    text: "O melhor salão de Cotia! A Marina é uma profissional incrível, fiz meu loiro com ela e ficou perfeito. O ambiente é super aconchegante.",
+    rating: 5
+  },
+  {
+    name: "Juliana Silva",
+    text: "Atendimento impecável. Faço minhas unhas e cílios aqui e não troco por nada. Profissionais muito qualificadas.",
+    rating: 5
+  },
+  {
+    name: "Beatriz Oliveira",
+    text: "Espaço maravilhoso e fácil acesso. O corte moderno que fiz superou minhas expectativas. Recomendo de olhos fechados!",
+    rating: 5
+  }
+];
+
+export default function Testimonials() {
+  return (
+    <section id="depoimentos" className="section-padding bg-brand-cream overflow-hidden">
+      <div className="max-w-7xl mx-auto">
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
+          <div>
+            <motion.span 
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              className="text-brand-gold uppercase tracking-[0.3em] text-xs font-semibold"
+            >
+              Feedback das Clientes
+            </motion.span>
+            <motion.h2 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              className="text-4xl md:text-5xl mt-4 mb-8"
+            >
+              O que dizem sobre <br />
+              <span className="italic">nossa arte</span>
+            </motion.h2>
+            
+            <div className="flex items-center space-x-4 mb-8">
+              <div className="flex text-brand-gold">
+                {[...Array(5)].map((_, i) => <Star key={i} size={20} fill="currentColor" />)}
+              </div>
+              <span className="text-brand-dark font-medium">5.0 no Google Reviews</span>
+            </div>
+
+            <p className="text-brand-dark/60 leading-relaxed mb-8 max-w-md">
+              Nossa maior satisfação é ver o sorriso e a confiança renovada de cada mulher que passa pelo nosso Studio.
+            </p>
+
+            <a 
+              href="https://www.google.com/maps/place/Studio+Marina+Hair/@-23.6015,-46.9189/data=!4m8!3m7!1s0x94cf076e3e5e5e5d:0x5e5e5e5e5e5e5e5e!8m2!3d-23.6015!4d-46.9189!9m1!1b1!16s%2Fg%2F11v_q_q_q_q" 
+              target="_blank"
+              className="text-brand-gold font-semibold uppercase tracking-widest text-xs border-b border-brand-gold pb-1 hover:text-brand-dark hover:border-brand-dark transition-all"
+            >
+              Ver todas as avaliações
+            </a>
+          </div>
+
+          <div className="relative">
+            <div className="absolute -top-10 -left-10 text-brand-gold/10">
+              <Quote size={120} />
+            </div>
+            
+            <div className="space-y-6 relative z-10">
+              {reviews.map((review, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, x: 50 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ delay: index * 0.1 }}
+                  className="bg-white p-8 rounded-2xl shadow-sm border border-brand-dark/5"
+                >
+                  <div className="flex text-brand-gold mb-4">
+                    {[...Array(review.rating)].map((_, i) => <Star key={i} size={14} fill="currentColor" />)}
+                  </div>
+                  <p className="text-brand-dark/80 italic mb-4">"{review.text}"</p>
+                  <span className="text-sm font-semibold tracking-wider uppercase">{review.name}</span>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
